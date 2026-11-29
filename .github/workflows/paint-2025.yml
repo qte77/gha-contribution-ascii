@@ -7,13 +7,17 @@ on:
         type: boolean
         default: true
 
+# Each job pushes its painted commits to gh-pages when dry_run is off, so each gets
+# contents: write; the workflow default stays read.
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   mario:
     name: Mario spike block (Jan 5 - Feb 8)
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - uses: ./
@@ -28,6 +32,8 @@ jobs:
     name: Pacman ghost (Feb 16 - Mar 22)
     needs: mario
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - uses: ./
@@ -42,6 +48,8 @@ jobs:
     name: Galaxian + strawberry (Mar 30 - Jun 14)
     needs: ghost
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - uses: ./
@@ -56,6 +64,8 @@ jobs:
     name: Pacman + cherry (Oct 26 - Jan 3)
     needs: galaxy
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - uses: ./
