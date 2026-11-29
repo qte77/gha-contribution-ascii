@@ -25,6 +25,7 @@ Types of changes:
 
 - Pinned every remaining `uses:` ref in `.github/workflows/*` and `action.yaml` to its commit SHA (`actions/checkout@v7`, `callowayproject/bump-my-version@1.8.1`, `github/codeql-action/{init,autobuild,analyze}@v4`, the self-reference `qte77/gha-contribution-ascii@v2`), required by the org's new SHA-pinning Actions policy; this also fixes the resulting `CodeQL` workflow `startup_failure`. No version changes.
 - `test-action.yml` and `paint-2025.yml` default to `contents: read`; only the jobs that can push the painted commits to `gh-pages` (`test-local` and the four paint jobs) get `contents: write`. The `paint` job in `test-action.yml` always runs a dry run and now stays read-only.
+- The `paint` job in `test-action.yml` passes only `github.token`, never `CONTRIBUTION_PAT`, since its dry run only reads. `paint-2025.yml` joins the `gh-pages-paint` concurrency group that `test-action.yml` uses, so two dispatches cannot push to `gh-pages` at the same time.
 
 ### Fixed
 
