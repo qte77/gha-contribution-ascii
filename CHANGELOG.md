@@ -19,6 +19,7 @@ Types of changes:
 
 ### Changed
 
+- Re-pinned the qte77/.github reusable workflows (`bump-version.yml`, `publish-release.yml`, `tag-release.yml`) from v0.1.2 to the v0.1.3 tag commit: the bump fails when the base branch moved after its checkout (qte77/.github#82), and Release notes drop a trailing `---` separator (qte77/.github#84)
 - Release flow moved to the `qte77/.github` reusable workflows, pinned to the v0.1.2 tag commit (#98). `bump-and-release.yaml` now only opens the signed bump PR (bump-my-version 1.8.1 as before); the new `tag-release.yaml` tags `vX.Y.Z` on main after that PR merges, publishes the GitHub Release and moves `v2` to the tag's commit; the new `publish-release.yaml` re-publishes a given `vX.Y.Z` tag. `.github/scripts/delete_branch_pr_tag.sh` is removed, since no workflow calls it any more and the reusables never delete tags.
 
 ### Security
