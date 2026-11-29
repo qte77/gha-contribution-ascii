@@ -23,7 +23,7 @@ on:
         default: false
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: gh-pages-paint
@@ -33,6 +33,9 @@ jobs:
   test-local:
     name: Test local code
     runs-on: ubuntu-latest
+    # Pushes the painted commits to gh-pages when dry_run is off.
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - uses: ./
