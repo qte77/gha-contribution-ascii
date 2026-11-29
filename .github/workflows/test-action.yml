@@ -54,7 +54,8 @@ jobs:
       - uses: qte77/gha-contribution-ascii@9c5ab8cca7a5d948aee97afb49a22900fb572155  # v2.4.0
         with:
           TEXT: ${{ inputs.text }}
-          TOKEN: ${{ secrets.CONTRIBUTION_PAT || secrets.GITHUB_TOKEN }}
+          # Reason: a dry run only reads, so this job never gets the PAT.
+          TOKEN: ${{ github.token }}
           START_DATE: ${{ inputs.start_date }}
           DRY_RUN: "true"
           INVERSE: ${{ inputs.inverse || 'false' }}

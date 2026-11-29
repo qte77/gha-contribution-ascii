@@ -12,6 +12,11 @@ on:
 permissions:
   contents: read
 
+# Shared with test-action.yml: one gh-pages push at a time, so two dispatches cannot race.
+concurrency:
+  group: gh-pages-paint
+  cancel-in-progress: false
+
 jobs:
   mario:
     name: Mario spike block (Jan 5 - Feb 8)
