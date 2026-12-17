@@ -51,7 +51,7 @@ jobs:
     name: Paint (published action, dry-run only)
     runs-on: ubuntu-latest
     steps:
-      - uses: qte77/gha-contribution-ascii@9c5ab8cca7a5d948aee97afb49a22900fb572155  # v2.4.0
+      - uses: qte77/gha-contribution-ascii@17377b419939e65757a1aaf7ee6afe2bf3612d34  # v2.4.1
         with:
           TEXT: ${{ inputs.text }}
           # Reason: a dry run only reads, so this job never gets the PAT.
