@@ -17,6 +17,10 @@ Types of changes:
 
 ## [Unreleased]
 
+### Changed
+
+- `.github/dependabot.yaml`: version updates once a month instead of once a week, one grouped PR for all actions, major versions included
+
 ---
 
 ## [2.4.1] - 2026-12-12
